@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ODE — One Day Exhibition · Studio in Chiostro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,300;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #EDE8DF;
+      --ink:     #1C1A16;
+      --muted:   #6B6252;
+      --rule:    #C9C1B4;
+      --white:   #FDFCF8;
+      --f: 'Barlow', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--f);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; }
+    a   { color: inherit; text-decoration: none; }
+
+    /* ──────────────────────────────
+       HERO — immagine scura + testo
+    ────────────────────────────── */
+    .hero {
+      position: relative;
+      min-height: 44vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+      background: #2A2520;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 30%, #4a5a6a 0%, transparent 60%),
+        radial-gradient(ellipse 60% 80% at 20% 80%, #3d3428 0%, transparent 55%),
+        radial-gradient(ellipse 100% 100% at 50% 50%, #2e2920 0%, #1a1610 100%);
+      opacity: 0.92;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(20,17,12,0.75) 0%, rgba(20,17,12,0.1) 60%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 2.2rem 2.5rem 2.2rem;
+      color: var(--white);
+    }
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: 0.7;
+      margin-bottom: 1rem;
+    }
+    .hero-title {
+      font-size: clamp(4.5rem, 14vw, 11rem);
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      line-height: 0.9;
+      text-transform: uppercase;
+    }
+    .hero-title span {
+      font-weight: 300;
+      font-style: italic;
+      letter-spacing: 0.02em;
+    }
+    .hero-sub {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      opacity: 0.65;
+      margin-top: 1.2rem;
+    }
+    .hero-desc {
+      font-size: 1rem;
+      font-weight: 300;
+      max-width: 36rem;
+      opacity: 0.85;
+      margin-top: 1.4rem;
+      line-height: 1.6;
+    }
+    .hero-badge {
+      position: absolute;
+      top: 2.5rem;
+      right: 2.5rem;
+      z-index: 2;
+      color: var(--white);
+      text-align: right;
+    }
+    .hero-badge-label {
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      opacity: 0.6;
+    }
+    .hero-badge-date {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-top: 0.2rem;
+    }
+
+    /* ──────────────────────────────
+       INFO STRIP
+    ────────────────────────────── */
+    .info-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--rule);
+    }
+    .info-item {
+      padding: 1.4rem 2rem;
+      border-right: 1px solid var(--rule);
+    }
+    .info-item:last-child { border-right: none; }
+    .info-label {
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+    }
+    .info-val {
+      font-size: 0.9rem;
+      font-weight: 400;
+    }
+    .info-val a { text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+    .pdf-link {
+      display: inline-block;
+      font-size: 0.68rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none !important;
+      background: #8FA8C0;
+      color: var(--white) !important;
+      padding: 0.55rem 1rem;
+      transition: background 0.15s;
+    }
+    .pdf-link:hover { background: #6e8fa8; }
+
+    /* ── CALENDARIO full-width ── */
+    .cal-section {
+      padding: 3rem 2.5rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .cal-section .cal-wrap { max-width: 100%; }
+
+    /* ── CANDIDATURA full-width ── */
+    .apply-section {
+      border-bottom: 1px solid var(--rule);
+      padding: 3rem 2.5rem;
+    }
+    .apply-horiz {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 5rem;
+      align-items: start;
+    }
+    .apply-actions { min-width: 240px; }
+
+    .col-label {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.4rem;
+    }
+
+    /* ── CALENDARIO CARDS ── */
+    .cal-wrap { position: relative; }
+    .cal-overflow { overflow: hidden; }
+    .cal-track {
+      display: flex;
+      transition: transform 0.38s cubic-bezier(.4,0,.2,1);
+    }
+    .cal-card {
+      min-width: 100%;
+      background: var(--ink);
+      color: var(--white);
+      padding: 2rem;
+    }
+    .cal-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.8rem;
+    }
+    .cal-idx {
+      font-size: 0.55rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      opacity: 0.45;
+    }
+    .cal-badge {
+      font-size: 0.5rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.25em 0.7em;
+      border: 1px solid rgba(255,255,255,0.25);
+      opacity: 0.5;
+    }
+    .cal-badge.open {
+      background: #8FA8C0;
+      color: var(--white);
+      border-color: #8FA8C0;
+      opacity: 1;
+    }
+    .cal-field-label {
+      font-size: 0.55rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      opacity: 0.5;
+      margin-bottom: 0.3rem;
+    }
+    .cal-field-val {
+      font-size: 1.9rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1;
+      letter-spacing: 0.01em;
+    }
+    .cal-field-sub {
+      font-size: 0.85rem;
+      font-weight: 300;
+      margin-top: 0.25rem;
+      opacity: 0.7;
+    }
+    .cal-show { margin-top: 1.4rem; }
+
+    .cal-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 0.8rem;
+    }
+    .cal-dots { display: flex; gap: 5px; align-items: center; }
+    .cal-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--rule);
+      transition: background 0.2s;
+      cursor: pointer;
+    }
+    .cal-dot.on { background: var(--ink); }
+    .cal-arrows { display: flex; gap: 6px; }
+    .cal-arr {
+      width: 2.2rem; height: 2.2rem;
+      border: 1px solid var(--rule);
+      background: none;
+      color: var(--ink);
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+      font-family: var(--f);
+    }
+    .cal-arr:hover { background: var(--ink); color: var(--white); border-color: var(--ink); }
+    .cal-arr:disabled { opacity: 0.22; pointer-events: none; }
+
+    /* ── CANDIDATURA ── */
+    .apply-list {
+      list-style: none;
+      margin-bottom: 1.6rem;
+    }
+    .apply-list li {
+      display: flex;
+      gap: 0.8rem;
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    .apply-list li::before {
+      content: '—';
+      color: var(--muted);
+      flex-shrink: 0;
+      font-weight: 700;
+    }
+    .apply-note {
+      margin-top: 1rem;
+      font-size: 0.72rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .btn-stack { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1.4rem; }
+    .btn {
+      display: block;
+      text-align: center;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 1rem 1.6rem;
+      transition: background 0.15s, color 0.15s;
+      cursor: pointer;
+    }
+    .btn-solid  { background: var(--ink); color: var(--white); }
+    .btn-solid:hover  { background: #3a3530; }
+    .btn-ghost  { border: 1.5px solid var(--ink); color: var(--ink); }
+    .btn-ghost:hover  { background: var(--ink); color: var(--white); }
+
+    /* ──────────────────────────────
+       ARCHIVIO
+    ────────────────────────────── */
+    .archivio {
+      padding: 3rem 2.5rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .arch-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 2rem;
+    }
+    .arch-head-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .arch-head-note {
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 2px;
+    }
+    .arch-card {
+      background: var(--white);
+      border: 1px solid var(--rule);
+      padding: 1rem 0.9rem 0.8rem;
+      min-height: 9rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0.38;
+      transition: opacity 0.2s;
+    }
+    .arch-card:hover { opacity: 0.55; }
+    .arch-num {
+      font-size: 0.5rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .arch-thumb {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: var(--rule);
+      margin: 0.6rem 0;
+    }
+    .arch-month {
+      font-size: 0.52rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .arch-empty-text {
+      font-size: 0.48rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--rule);
+      margin-top: 0.3rem;
+    }
+
+    /* ──────────────────────────────
+       RESPONSIVE
+    ────────────────────────────── */
+    @media (max-width: 860px) {
+      .info-strip  { grid-template-columns: 1fr 1fr; }
+      .info-item:nth-child(2) { border-right: none; }
+      .info-item:nth-child(3) { border-top: 1px solid var(--rule); }
+      .info-item:nth-child(4) { border-top: 1px solid var(--rule); border-right: none; }
+      .apply-horiz { grid-template-columns: 1fr; gap: 2rem; }
+      .apply-actions { min-width: unset; }
+      .arch-grid { grid-template-columns: repeat(4, 1fr); }
+      .archivio  { padding: 2.5rem 1.2rem; }
+      .hero-badge { top: 1.2rem; right: 1.2rem; }
+      .cal-section { padding: 2.5rem 1.2rem; }
+      .apply-section { padding: 2.5rem 1.2rem; }
+    }
+    @media (max-width: 520px) {
+      .arch-grid { grid-template-columns: repeat(3, 1fr); }
+      .hero-title { font-size: clamp(3.5rem, 20vw, 6rem); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-badge">
+      <div class="hero-badge-label">Prossima scadenza</div>
+      <div class="hero-badge-date">31 maggio 2026</div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Studio in Chiostro · Trieste · 2026</p>
+      <h1 class="hero-title">OD<span>e</span></h1>
+      <p class="hero-sub">One Day Exhibition</p>
+      <p class="hero-desc">Un format espositivo mensile per artisti emergenti che lavorano con new media e mixed media. Una mostra personale. Un solo giorno.</p>
+    </div>
+  </div>
+
+  <!-- INFO STRIP -->
+  <div class="info-strip">
+    <div class="info-item">
+      <div class="info-label">Luogo</div>
+      <div class="info-val">Via delle Monache 3, Trieste</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">Cadenza</div>
+      <div class="info-val">Ogni ultimo sabato del mese</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">Costo</div>
+      <div class="info-val">Gratuito — zero commissioni</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">Bando completo</div>
+      <div class="info-val"><a href="ODE_Bando_Ufficiale.pdf" download class="pdf-link">↓ Scarica PDF</a></div>
+    </div>
+  </div>
+
+  <!-- CALENDARIO -->
+  <div class="cal-section" id="candidatura">
+    <div class="col-label">Calendario 2026</div>
+    <div class="cal-wrap">
+      <div class="cal-overflow">
+        <div class="cal-track" id="track">
+
+          <div class="cal-card">
+            <div class="cal-card-top">
+              <span class="cal-idx">01 / 07</span>
+              <span class="cal-badge open">Call aperta ora</span>
+            </div>
+            <div>
+              <div class="cal-field-label">Scadenza candidatura</div>
+              <div class="cal-field-val">31 MAGGIO</div>
+              <div class="cal-field-sub">2026</div>
+            </div>
+            <div class="cal-show">
+              <div class="cal-field-label">Data mostra</div>
+              <div style="font-size:1rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;">Sabato 27 Giugno 2026</div>
+            </div>
+          </div>
+
+          <div class="cal-card">
+            <div class="cal-card-top"><span class="cal-idx">02 / 07</span><span class="cal-badge">Call apre 1 giugno</span></div>
+            <div>
+              <div class="cal-field-label">Scadenza candidatura</div>
+              <div class="cal-field-val">30 GIUGNO</div>
+              <div class="cal-field-sub">2026</div>
+            </div>
+            <div class="cal-show">
+              <div class="cal-field-label">Data mostra</div>
+              <div style="font-size:1rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;">Sabato 25 Luglio 2026</div>
+            </div>
+          </div>
+
+          <div class="cal-card">
+            <div class="cal-card-top"><span class="cal-idx">03 / 07</span><span class="cal-badge">Call apre 1 luglio</span></div>
+            <div>
+              <div class="cal-field-label">Scadenza candidatura</div>
+              <div class="cal-field-val">31 LUGLIO</div>
+              <div class="cal-field-sub">2026</div>
+            </div>
+            <div class="cal-show">
+              <div class="cal-field-label">Data mostra</div>
+              <div style="font-size:1rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;">Sabato 29 Agosto 2026</div>
+            </div>
+          </div>
+
+          <div class="cal-card">
+            <div class="cal-card-top"><span class="cal-idx">04 / 07</span><span class="cal-badge">Call apre 1 agosto</span></div>
+            <div>
+              <div class="cal-field-label">Scadenza candidatura</div>
+              <div class="cal-field-val">31 AGOSTO</div>
+              <div class="cal-field-sub">2026</div>
+            </div>
+            <div class="cal-show">
+              <div class="cal-field-label">Data mostra</div>
+              <div style="font-size:1rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;">Sabato 26 Settembre 2026</div>
+            </div>
+          </div>
+
+          <div class="cal-card">
+            <div class="cal-card-top"><span class="cal-idx">05 / 07</span><span class="cal-badge">Call apre 1 settembre</span></div>
+            <div>
+              <div class="cal-field-label">Scadenza candidatura</div>
+              <div class="cal-field-val">30 SETTEMBRE</div>
+              <div class="cal-field-sub">2026</div>
+            </div>
+            <div class="cal-show">
+              <div class="cal-field-label">Data mostra</div>
+              <div style="font-size:1rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;">Sabato 31 Ottobre 2026</div>
+            </div>
+          </div>
+
+          <div class="cal-card">
+            <div class="cal-card-top"><span class="cal-idx">06 / 07</span><span class="cal-badge">Call apre 1 ottobre</span></div>
+            <div>
+              <div class="cal-field-label">Scadenza candidatura</div>
+              <div class="cal-field-val">31 OTTOBRE</div>
+              <div class="cal-field-sub">2026</div>
+            </div>
+            <div class="cal-show">
+              <div class="cal-field-label">Data mostra</div>
+              <div style="font-size:1rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;">Sabato 28 Novembre 2026</div>
+            </div>
+          </div>
+
+          <div class="cal-card">
+            <div class="cal-card-top"><span class="cal-idx">07 / 07</span><span class="cal-badge">Call apre 1 novembre</span></div>
+            <div>
+              <div class="cal-field-label">Scadenza candidatura</div>
+              <div class="cal-field-val">30 NOVEMBRE</div>
+              <div class="cal-field-sub">2026</div>
+            </div>
+            <div class="cal-show">
+              <div class="cal-field-label">Data mostra</div>
+              <div style="font-size:1rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;">Sabato 26 Dicembre 2026</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="cal-controls">
+        <div class="cal-dots" id="dots"></div>
+        <div class="cal-arrows">
+          <button class="cal-arr" id="prev" disabled>←</button>
+          <button class="cal-arr" id="next">→</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CANDIDATURA -->
+  <div class="apply-section">
+    <div class="col-label">Come candidarsi</div>
+    <div class="apply-horiz">
+      <ul class="apply-list">
+        <li>Portfolio — PDF max 10 MB oppure link a sito / piattaforma</li>
+        <li>Artist statement — max 300 parole, in italiano o in inglese</li>
+        <li>Proposta del progetto: concept, materiali ed eventuali esigenze tecniche</li>
+      </ul>
+      <div class="apply-actions">
+        <div class="btn-stack">
+          <a href="https://chiostro.studio/ode" class="btn btn-solid">Candidati tramite form →</a>
+          <a href="mailto:chiostro.studio@gmail.com?subject=ODE Open Call — Nome Cognome" class="btn btn-ghost">Invia via e-mail</a>
+        </div>
+        <p class="apply-note">
+          Oggetto e-mail: <strong>ODE Open Call — Nome Cognome</strong><br>
+          Aperta ad artisti di ogni età e nazionalità, individuali e collettivi.<br>
+          Selezione: Sofia Omnis e Bianca Cecovini Amigoni (Atelier Zero.Cinque).
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ARCHIVIO -->
+  <section class="archivio" id="archivio">
+    <div class="arch-head">
+      <div class="arch-head-title">Archivio Edizioni</div>
+      <div class="arch-head-note">Le mostre completate appariranno qui</div>
+    </div>
+    <div class="arch-grid">
+      <div class="arch-card">
+        <div class="arch-num">ODE #01</div>
+        <div class="arch-thumb"></div>
+        <div>
+          <div class="arch-month">Giugno 2026</div>
+          <div class="arch-empty-text">In arrivo</div>
+        </div>
+      </div>
+      <div class="arch-card">
+        <div class="arch-num">ODE #02</div>
+        <div class="arch-thumb"></div>
+        <div><div class="arch-month">Luglio 2026</div><div class="arch-empty-text">In arrivo</div></div>
+      </div>
+      <div class="arch-card">
+        <div class="arch-num">ODE #03</div>
+        <div class="arch-thumb"></div>
+        <div><div class="arch-month">Agosto 2026</div><div class="arch-empty-text">In arrivo</div></div>
+      </div>
+      <div class="arch-card">
+        <div class="arch-num">ODE #04</div>
+        <div class="arch-thumb"></div>
+        <div><div class="arch-month">Settembre 2026</div><div class="arch-empty-text">In arrivo</div></div>
+      </div>
+      <div class="arch-card">
+        <div class="arch-num">ODE #05</div>
+        <div class="arch-thumb"></div>
+        <div><div class="arch-month">Ottobre 2026</div><div class="arch-empty-text">In arrivo</div></div>
+      </div>
+      <div class="arch-card">
+        <div class="arch-num">ODE #06</div>
+        <div class="arch-thumb"></div>
+        <div><div class="arch-month">Novembre 2026</div><div class="arch-empty-text">In arrivo</div></div>
+      </div>
+      <div class="arch-card">
+        <div class="arch-num">ODE #07</div>
+        <div class="arch-thumb"></div>
+        <div><div class="arch-month">Dicembre 2026</div><div class="arch-empty-text">In arrivo</div></div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const track = document.getElementById('track');
+    const dotsEl = document.getElementById('dots');
+    const prevBtn = document.getElementById('prev');
+    const nextBtn = document.getElementById('next');
+    const cards = Array.from(track.querySelectorAll('.cal-card'));
+    const N = cards.length;
+    let cur = 0;
+
+    cards.forEach((_, i) => {
+      const d = document.createElement('div');
+      d.className = 'cal-dot' + (i === 0 ? ' on' : '');
+      d.addEventListener('click', () => go(i));
+      dotsEl.appendChild(d);
+    });
+
+    function go(n) {
+      cur = Math.max(0, Math.min(N - 1, n));
+      track.style.transform = `translateX(-${cur * 100}%)`;
+      dotsEl.querySelectorAll('.cal-dot').forEach((d, i) => d.classList.toggle('on', i === cur));
+      prevBtn.disabled = cur === 0;
+      nextBtn.disabled = cur === N - 1;
+    }
+
+    prevBtn.addEventListener('click', () => go(cur - 1));
+    nextBtn.addEventListener('click', () => go(cur + 1));
+
+    let tx = 0;
+    track.addEventListener('touchstart', e => tx = e.touches[0].clientX, {passive:true});
+    track.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - tx;
+      if (dx < -45) go(cur + 1);
+      if (dx >  45) go(cur - 1);
+    }, {passive:true});
+  </script>
+
+</body>
+</html>
